@@ -29,8 +29,12 @@
     {
       "name": "web-release-7.zip",
       "sha256": "7dbf7a1e312f61fccb68368686047c7f4163ba4bf910e840223946f8f6c8843d"
+    },
+    {
+      "name": "web-release-8.zip",
+      "sha256": "dfe1af6b8d795778c9fbe6fe31c230690ece2308ef86c576dadf1468d6257fe9"
     }
   ],
-  "sourceCommit": "3849d61894abaed860ad369c4aabd738833231ba",
-  "release": "weekly-activity-day-states"
+  "sourceCommit": "d703356413963a030c0e4954599ec64f00937182",
+  "release": "weekly-activity-blue-days"
 }
