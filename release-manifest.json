@@ -25,8 +25,12 @@
     {
       "name": "web-release-6.zip",
       "sha256": "9aff421e3cf104ed6dc910b2411c9af71aaea5f5abdc901b4e910ad4541a2cfc"
+    },
+    {
+      "name": "web-release-7.zip",
+      "sha256": "7dbf7a1e312f61fccb68368686047c7f4163ba4bf910e840223946f8f6c8843d"
     }
   ],
-  "sourceCommit": "a9aa2d62fd3c17a69a54141f312a39597a181eb5",
-  "release": "weekly-muscle-map"
+  "sourceCommit": "3849d61894abaed860ad369c4aabd738833231ba",
+  "release": "weekly-activity-day-states"
 }
