@@ -33,8 +33,40 @@
     {
       "name": "web-release-8.zip",
       "sha256": "dfe1af6b8d795778c9fbe6fe31c230690ece2308ef86c576dadf1468d6257fe9"
+    },
+    {
+      "name": "web-release-9.zip",
+      "sha256": "5dfc98ae8ee65cf43bf4dd078c42b19a1ab6a988b08505b36034c329fa98f1fd"
+    },
+    {
+      "name": "web-release-10.zip",
+      "sha256": "eca2f47c83c58a6ff2cd208b43928d2a2ef8dbccb69742c123d6806a7008279f"
+    },
+    {
+      "name": "web-release-11.zip",
+      "sha256": "7d72babd8ed96f77a023e448090fe39e7ddcca101a8a352a07c6cf86950a0003"
+    },
+    {
+      "name": "web-release-12.zip",
+      "sha256": "cca30002ff77d043d439b7680cb395771ead2f8259e9294c14a02481a07a0a2e"
+    },
+    {
+      "name": "web-release-13.zip",
+      "sha256": "4d1d813da2f73909adc60de47ada9be4af1c09972b9cd7e944e921d2b46b832a"
+    },
+    {
+      "name": "web-release-14.zip",
+      "sha256": "606f9f4a3f1f5cc6d42e0d828ba6480c9084ffb24ca00bd39b467777ce64c9f1"
+    },
+    {
+      "name": "web-release-15.zip",
+      "sha256": "97268f6ea97621c5b10a1d5f2ee07b62efeda833b76d529e16b0c670c03a87a6"
+    },
+    {
+      "name": "web-release-16.zip",
+      "sha256": "f5f0454a5c4d77d08e5a61d4dfa3fb228f6223f31cd41c3399c6acd2c8acc0c3"
     }
   ],
-  "sourceCommit": "d703356413963a030c0e4954599ec64f00937182",
-  "release": "weekly-activity-blue-days"
+  "sourceCommit": "9857dd374db07c21d37e9d7b3008108361f5bc4e",
+  "release": "catalog-muscle-subgroups"
 }
