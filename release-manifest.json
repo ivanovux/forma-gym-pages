@@ -81,8 +81,12 @@
     {
       "name": "web-release-20.zip",
       "sha256": "e72c5c462e8a9c3f4371dc05b45a095a7e4ae406a02055ea44394824fed9731d"
+    },
+    {
+      "name": "web-release-21.zip",
+      "sha256": "710bfc0255f8053ff7dca9100e7eeb0544faa43ed2083f026af1f6f86ab2a722"
     }
   ],
-  "sourceCommit": "e622ea10bc886c1adb3f27cadfac39b35f39314a",
-  "release": "sticky-muscle-subgroup-summary"
+  "sourceCommit": "01643ec8cd9cb0aac8ba2ffee843556684e969c5",
+  "release": "compact-pinned-catalog-filters"
 }
