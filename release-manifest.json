@@ -65,8 +65,12 @@
     {
       "name": "web-release-16.zip",
       "sha256": "f5f0454a5c4d77d08e5a61d4dfa3fb228f6223f31cd41c3399c6acd2c8acc0c3"
+    },
+    {
+      "name": "web-release-17.zip",
+      "sha256": "9502d39d1c25043f7c6e47d772610481f733d5469a9471838573a1d16c5f845c"
     }
   ],
-  "sourceCommit": "9857dd374db07c21d37e9d7b3008108361f5bc4e",
-  "release": "catalog-muscle-subgroups"
+  "sourceCommit": "4351bda53b4deebf15a8ae16db8ad8722a2b9839",
+  "release": "animated-muscle-filter-grid"
 }
