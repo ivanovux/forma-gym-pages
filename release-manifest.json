@@ -77,8 +77,12 @@
     {
       "name": "web-release-19.zip",
       "sha256": "f6aba3cf913457ad7db20c6ecbf20c8958ab9e8c1e4c4c7826eb7beac4162232"
+    },
+    {
+      "name": "web-release-20.zip",
+      "sha256": "e72c5c462e8a9c3f4371dc05b45a095a7e4ae406a02055ea44394824fed9731d"
     }
   ],
-  "sourceCommit": "76dd1d1a6940d9d9dcfa9f1be0297e10387cbeb6",
-  "release": "exercise-catalog-controls"
+  "sourceCommit": "e622ea10bc886c1adb3f27cadfac39b35f39314a",
+  "release": "sticky-muscle-subgroup-summary"
 }
