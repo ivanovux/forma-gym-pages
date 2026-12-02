@@ -69,8 +69,12 @@
     {
       "name": "web-release-17.zip",
       "sha256": "9502d39d1c25043f7c6e47d772610481f733d5469a9471838573a1d16c5f845c"
+    },
+    {
+      "name": "web-release-18.zip",
+      "sha256": "56ca5e1ba29a1761f2d0cecff7dca8d1e9699934d74ccc789c780da57257d37b"
     }
   ],
-  "sourceCommit": "4351bda53b4deebf15a8ae16db8ad8722a2b9839",
-  "release": "animated-muscle-filter-grid"
+  "sourceCommit": "75fc91c142efe3997f419ae6321ed1a46ea4fac3",
+  "release": "compact-muscle-filter"
 }
