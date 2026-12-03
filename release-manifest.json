@@ -85,8 +85,12 @@
     {
       "name": "web-release-21.zip",
       "sha256": "710bfc0255f8053ff7dca9100e7eeb0544faa43ed2083f026af1f6f86ab2a722"
+    },
+    {
+      "name": "web-release-22.zip",
+      "sha256": "3aa20550c1cb283b6151a3d31a9878b3b2ef37679252c50ab65923b476617ba9"
     }
   ],
-  "sourceCommit": "01643ec8cd9cb0aac8ba2ffee843556684e969c5",
-  "release": "workout-catalog-typography-and-exercise-filter-reset"
+  "sourceCommit": "65a7a5d3479c934d242e74f6427e3535a41bbd9d",
+  "release": "previous-maximum-repetitions"
 }
