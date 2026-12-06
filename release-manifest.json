@@ -93,8 +93,12 @@
     {
       "name": "web-release-23.zip",
       "sha256": "193addab08f595f33f0392192f8cc4f71c5e075238886b335b6729102b6d2443"
+    },
+    {
+      "name": "web-release-24.zip",
+      "sha256": "b26593e47990fc4bb4560f2e4782d7ba15b370d34a2a8069b2e562c470ff6f5f"
     }
   ],
-  "sourceCommit": "4f615e5fc333668b2ef029cfa43aa4445b2fd319",
-  "release": "previous-maximum-weight-best-set"
+  "sourceCommit": "976b55e6574830c1db0faa8206f21ba8e541c85d",
+  "release": "editor-cards-search-consistency"
 }
