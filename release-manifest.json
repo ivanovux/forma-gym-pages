@@ -101,8 +101,12 @@
     {
       "name": "web-release-25.zip",
       "sha256": "c6de5f12f8c980094e5a356c5eadeb9ab2382633fd0764300a10be5b09940eff"
+    },
+    {
+      "name": "web-release-26.zip",
+      "sha256": "5ae3bcb333ffcbc94dca3f87c38740c6610846663bdf8d47e921bcaf6423ad49"
     }
   ],
-  "sourceCommit": "1c6403ce172ee9943bc91fc4cb919da7b5cf125e",
-  "release": "program-exercise-cards"
+  "sourceCommit": "0a85b0ca887141ba19940eab8e4f9b169ba4492a",
+  "release": "editor-muscle-filter-summary"
 }
