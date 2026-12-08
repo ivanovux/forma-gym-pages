@@ -97,8 +97,12 @@
     {
       "name": "web-release-24.zip",
       "sha256": "b26593e47990fc4bb4560f2e4782d7ba15b370d34a2a8069b2e562c470ff6f5f"
+    },
+    {
+      "name": "web-release-25.zip",
+      "sha256": "c6de5f12f8c980094e5a356c5eadeb9ab2382633fd0764300a10be5b09940eff"
     }
   ],
-  "sourceCommit": "976b55e6574830c1db0faa8206f21ba8e541c85d",
-  "release": "editor-cards-search-consistency"
+  "sourceCommit": "1c6403ce172ee9943bc91fc4cb919da7b5cf125e",
+  "release": "program-exercise-cards"
 }
