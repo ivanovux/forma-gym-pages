@@ -113,8 +113,12 @@
     {
       "name": "web-release-28.zip",
       "sha256": "0f58cb852a44548bd06f727dc9044d100b8a7694eb3906bdee6332cfb4f2b185"
+    },
+    {
+      "name": "web-release-29.zip",
+      "sha256": "7ea314d23b70705eb8cd906622d87627f346e6ddcc62bb5fe7f5fd463c2948d4"
     }
   ],
-  "sourceCommit": "fad87a5ea843cbf10b55706fe87a020f02d528dc",
-  "release": "standard-plan-pdf-header"
+  "sourceCommit": "3d1ee901579a700d439b5b9ec6d470d3f98f938d",
+  "release": "editor-technique"
 }
