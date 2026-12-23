@@ -117,8 +117,12 @@
     {
       "name": "web-release-29.zip",
       "sha256": "7ea314d23b70705eb8cd906622d87627f346e6ddcc62bb5fe7f5fd463c2948d4"
+    },
+    {
+      "name": "web-release-30.zip",
+      "sha256": "63fdce33a1b598364e0a358faef0a7ce1deaa01bbef715d52e4db3a697f00e70"
     }
   ],
-  "sourceCommit": "3d1ee901579a700d439b5b9ec6d470d3f98f938d",
-  "release": "editor-technique"
+  "sourceCommit": "1a66f0d2baebdf4dac38cf5081ab2c2fd65ce66c",
+  "release": "body-diary-sync"
 }
