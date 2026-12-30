@@ -129,8 +129,12 @@
     {
       "name": "web-release-32.zip",
       "sha256": "383706792a22858eb80d0a86cede6c14b3763e4f4605999a4691d49f7e07095b"
+    },
+    {
+      "name": "web-release-33.zip",
+      "sha256": "8268b4ab14d6fb7266207b1cf0fca5d67c96b89af5272595733c11df92a1301d"
     }
   ],
-  "sourceCommit": "b0824a59412bfbbcaacbe5078100257fe02aff91",
-  "release": "food-name-dropdown"
+  "sourceCommit": "68d960c4acbd860c352059339bdbd2b583bcbd28",
+  "release": "expanded-food-catalog"
 }
