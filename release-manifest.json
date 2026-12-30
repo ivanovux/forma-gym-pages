@@ -121,8 +121,12 @@
     {
       "name": "web-release-30.zip",
       "sha256": "63fdce33a1b598364e0a358faef0a7ce1deaa01bbef715d52e4db3a697f00e70"
+    },
+    {
+      "name": "web-release-31.zip",
+      "sha256": "b3add2f79409ba41d9489885cd55d7d66f6c9bcf92572527c732e555b4436a1b"
     }
   ],
-  "sourceCommit": "1a66f0d2baebdf4dac38cf5081ab2c2fd65ce66c",
-  "release": "body-diary-sync"
+  "sourceCommit": "eb43a75d89faecd0d064bc2cb2b23bc862f7f470",
+  "release": "food-catalog"
 }
