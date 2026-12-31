@@ -2,47 +2,83 @@ name: Publish verified FORMA web build
 on:
   push:
     branches: [main]
-    paths: ['web-release-*.zip', 'release-manifest.json', '.github/workflows/pages.yml']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
+permissions: {}
 jobs:
-  deploy:
+  build:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Reconstruct only the approved release files
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import json, re, zipfile
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          manifest = json.loads(Path('release-manifest.json').read_text())
+          files = manifest['files']
+          require('index.html' in files and len(files) <= 2000, 'Invalid inventory')
+          require(sum(name.endswith('.jpg') for name in files) >= 466, 'Missing photos')
+          require(sum(name.endswith('.js') for name in files) == 2, 'Unexpected bundle count')
+          site = Path('site')
+          site.mkdir()
+          sources = {}
+          for i, item in enumerate(manifest['archives'], 1):
+              archive = Path(item['name'])
+              require(str(archive) == f'web-release-{i}.zip' and not archive.is_symlink(), 'Invalid archive')
+              require(sha256(archive.read_bytes()).hexdigest() == item['sha256'], 'Archive checksum mismatch')
+              with zipfile.ZipFile(archive) as z:
+                  for entry in z.infolist():
+                      if entry.filename in files:
+                          sources[entry.filename] = archive
+
+          allowed = r'(?:index\.html|metadata\.json|ubuntu-font-license\.txt|favicon\.ico|apple-touch-icon\.png|forma-favicon(?:\.svg|-(?:16|32)\.png)|assets/(?:[\w-]+/)*[\w.-]+\.(?:png|jpg|ttf)|_expo/static/js/web/(?:index|exportWorkout)-[a-f0-9]{32}\.js)'
+          size = 0
+          for name, digest in files.items():
+              require(re.fullmatch(allowed, name, re.ASCII) and '/.' not in name and '..' not in name, 'Unexpected path')
+              with zipfile.ZipFile(sources[name]) as z:
+                  entry = z.getinfo(name)
+                  size += entry.file_size
+                  require(entry.file_size <= 10000000 and size <= 150000000, 'Unexpected asset size')
+                  data = z.read(entry)
+              require(sha256(data).hexdigest() == digest, 'Asset checksum mismatch')
+              target = site / name
+              target.parent.mkdir(exist_ok=True, parents=True)
+              target.write_bytes(data)
+          require(any(name.startswith('_expo/static/js/web/index-') and '/forma-gym-pages/'+name in (site/'index.html').read_text() for name in files), 'Wrong entry point')
+          print('Verified release files:', len(files))
+          PY
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+          retention-days: 1
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
-      - name: Verify and expand the ready web build
-        run: |
-          python3 - <<'PY'
-          import pathlib, zipfile, hashlib, json
-          root = pathlib.Path.cwd().resolve()
-          site = root / 'site'
-          site.mkdir()
-          manifest = json.loads((root/'release-manifest.json').read_text())
-          for item in manifest['archives']:
-              archive = root / item['name']
-              assert hashlib.sha256(archive.read_bytes()).hexdigest() == item['sha256'], 'Archive checksum mismatch'
-              with zipfile.ZipFile(archive) as z:
-                  for name in z.namelist():
-                      assert (site/name).resolve().is_relative_to(site)
-                      assert not name.endswith(('.map','.ts','.tsx','.env'))
-                  z.extractall(site)
-          assert (site/'index.html').exists()
-          assert (site/'.nojekyll').exists()
-          assert len(list((site/'assets').rglob('*.jpg'))) >= 466
-          PY
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

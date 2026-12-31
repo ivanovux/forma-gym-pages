@@ -3,33 +3,38 @@ on:
   workflow_run:
     workflows: ['Publish verified FORMA web build']
     types: [completed]
-  push:
-    paths: ['.github/workflows/verify-live.yml']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   integrity:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Compare public files with the verified release
         run: |
-          python3 - <<'PY'
-          import pathlib, json, zipfile, hashlib, urllib.request, urllib.parse, concurrent.futures
-          root = pathlib.Path.cwd()
-          site = root/'expected'
-          for item in json.loads((root/'release-manifest.json').read_text())['archives']:
-              archive=root/item['name']
-              assert hashlib.sha256(archive.read_bytes()).hexdigest()==item['sha256']
-              with zipfile.ZipFile(archive) as z: z.extractall(site)
-          files=[p for p in site.rglob('*') if p.is_file() and not p.name.startswith('.')]
-          def verify(p):
-              url='https://ivanovux.github.io/forma-gym-pages/'+urllib.parse.quote(p.relative_to(site).as_posix())
-              with urllib.request.urlopen(url,timeout=30) as r: actual=r.read()
-              assert hashlib.sha256(actual).digest()==hashlib.sha256(p.read_bytes()).digest(), p.relative_to(site)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool: list(pool.map(verify,files))
-          print('Verified public files:',len(files))
+          python3 -I - <<'PY'
+          import hashlib, pathlib, json, urllib.request, urllib.parse, concurrent.futures, time
+          files = json.loads(pathlib.Path('release-manifest.json').read_text())['files']
+          def verify(name):
+              url = 'https://ivanovux.github.io/forma-gym-pages/' + urllib.parse.quote(name)
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(url + '?release=' + files[name][:16], timeout=30) as r:
+                          if hashlib.sha256(r.read(10000001)).hexdigest() == files[name]:
+                              return
+                  except OSError:
+                      pass
+                  time.sleep(4 * (attempt + 1))
+              raise ValueError('Mismatch or unavailable: ' + name)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              list(pool.map(verify,files))
+          print('Verified public files:', len(files))
           print('All published HTML, JavaScript, photographs, fonts and icons match the tested release.')
           PY
