@@ -133,8 +133,12 @@
     {
       "name": "web-release-33.zip",
       "sha256": "8268b4ab14d6fb7266207b1cf0fca5d67c96b89af5272595733c11df92a1301d"
+    },
+    {
+      "name": "web-release-34.zip",
+      "sha256": "39b6eb96f2a650e838c13e6d333bb98940adc0f648327a18cc6c8b0d6b480faa"
     }
   ],
-  "sourceCommit": "68d960c4acbd860c352059339bdbd2b583bcbd28",
-  "release": "expanded-food-catalog"
+  "sourceCommit": "7705859718517d6290ad4e1f1188fce81379c89f",
+  "release": "body-nutrition-goals"
 }
